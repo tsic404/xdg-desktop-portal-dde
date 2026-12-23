@@ -6,6 +6,7 @@
 
 #include "protocols/screencopy.h"
 #include "protocols/treelandcapture.h"
+#include "protocols/treelandeis.h"
 
 #include <QDBusContext>
 #include <private/qwaylanddisplay_p.h>
@@ -18,8 +19,10 @@ public:
     PortalWaylandContext(QObject *parent = nullptr);
     inline QPointer<ScreenCopyManager> screenCopyManager() { return m_screenCopyManager; }
     inline QPointer<TreeLandCaptureManager> treelandCaptureManager()  { return m_treelandCaptureManager; }
+    inline QPointer<TreelandEisManager> treelandEisManager() { return m_treelandEisManager; }
 
 private:
     ScreenCopyManager *m_screenCopyManager;
     TreeLandCaptureManager *m_treelandCaptureManager;
+    TreelandEisManager *m_treelandEisManager;
 };

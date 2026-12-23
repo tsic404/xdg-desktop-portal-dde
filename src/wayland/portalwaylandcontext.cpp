@@ -8,6 +8,7 @@
 #include "protocols/treelandappearance.h"
 #include "screenshotportal.h"
 #include "screencastportal.h"
+#include "remotedesktopportal.h"
 #include "wallpaper.h"
 
 #include <QGuiApplication>
@@ -23,9 +24,11 @@ PortalWaylandContext::PortalWaylandContext(QObject *parent)
     , QDBusContext()
     , m_screenCopyManager(new ScreenCopyManager(this))
     , m_treelandCaptureManager(new TreeLandCaptureManager(this))
+    , m_treelandEisManager(new TreelandEisManager(this))
 {
     new ScreenshotPortalWayland(this);
     new ScreencastPortalWayland(this);
+    new RemoteDesktopPortal(this);
     new WallPaperPortal(this);
     new GlobalShortcutPortal(this);
 

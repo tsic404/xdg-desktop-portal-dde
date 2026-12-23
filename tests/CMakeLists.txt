@@ -87,3 +87,18 @@ target_link_libraries(test-global-shortcuts-controller PRIVATE
 find_program(DBUS_RUN_SESSION_EXECUTABLE dbus-run-session REQUIRED)
 add_test(NAME global-shortcuts-controller
          COMMAND ${DBUS_RUN_SESSION_EXECUTABLE} -- $<TARGET_FILE:test-global-shortcuts-controller>)
+
+qt_add_executable(test-remote-desktop-contract
+    test_remote_desktop_contract.cpp
+)
+
+target_compile_definitions(test-remote-desktop-contract PRIVATE
+    REMOTE_DESKTOP_XML_PATH="${CMAKE_SOURCE_DIR}/misc/org.freedesktop.impl.portal.RemoteDesktop.xml"
+    DDE_PORTAL_DECLARATION_PATH="${CMAKE_SOURCE_DIR}/misc/dde.portal"
+)
+
+target_link_libraries(test-remote-desktop-contract PRIVATE
+    Qt6::Core
+)
+
+add_test(NAME remote-desktop-contract COMMAND test-remote-desktop-contract)

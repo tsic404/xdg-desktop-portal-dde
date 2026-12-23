@@ -4,6 +4,7 @@
 
 #include "remotedesktopsession.h"
 #include "screencastportal.h"
+#include "protocols/treelandeis.h"
 
 RemoteDesktopSession::RemoteDesktopSession(const QString &appId, const QString &path, QObject *parent)
     :ScreenCastSession(appId, path, "", parent)
@@ -18,6 +19,8 @@ RemoteDesktopSession::~RemoteDesktopSession()
 
 void RemoteDesktopSession::setOpations(const QVariantMap &options)
 {
+    if (options.contains(QStringLiteral("types")))
+        setDeviceTypes(PortalCommon::DeviceTypes::fromInt(options.value(QStringLiteral("types")).toUInt()));
 }
 
 PortalCommon::DeviceTypes RemoteDesktopSession::deviceTypes() const
@@ -77,4 +80,31 @@ void RemoteDesktopSession::refreshDescription()
 Session::SessionType RemoteDesktopSession::type() const
 {
     return SessionType::RemoteDesktop;
+}
+
+bool RemoteDesktopSession::started() const
+{
+    return m_started;
+}
+
+void RemoteDesktopSession::setStarted(bool started)
+{
+    if (m_started == started)
+        return;
+    m_started = started;
+}
+
+bool RemoteDesktopSession::eisConnected() const
+{
+    return m_eisSession != nullptr;
+}
+
+TreelandEisSession *RemoteDesktopSession::eisSession() const
+{
+    return m_eisSession;
+}
+
+void RemoteDesktopSession::setEisSession(TreelandEisSession *session)
+{
+    m_eisSession = session;
 }

@@ -46,6 +46,10 @@ add_library(xdg-desktop-portal-dde-wayland SHARED
     portalcommon.h
     remotedesktopsession.h
     remotedesktopsession.cpp
+    remotedesktopportal.h
+    remotedesktopportal.cpp
+    remotedesktopdialog.h
+    remotedesktopdialog.cpp
     screencastchooser.h
     screencastchooser.cpp
     screenlistmodel.h
@@ -83,6 +87,8 @@ add_library(xdg-desktop-portal-dde-wayland SHARED
     protocols/wallpapermanagerclient.cpp
     protocols/treelandappearance.h
     protocols/treelandappearance.cpp
+    protocols/treelandeis.h
+    protocols/treelandeis.cpp
     ../wallpaper.cpp
     ../utils.cpp
 )
@@ -97,6 +103,7 @@ qt6_generate_wayland_protocol_client_sources(xdg-desktop-portal-dde-wayland FILE
     ${WAYLANDPROTOCOlS_PKGDATADIR}/staging/ext-image-capture-source/ext-image-capture-source-v1.xml
     ${TREELAND_PROTOCOLS_DATA_DIR}/treeland-wallpaper-manager-unstable-v1.xml
     ${TREELAND_PROTOCOLS_DATA_DIR}/treeland-appearance-unstable-v1.xml
+    ${TREELAND_PROTOCOLS_DATA_DIR}/treeland-eis-unstable-v1.xml
 )
 
 # Patch the generated linux-dmabuf protocol header to include core wayland interface

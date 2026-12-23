@@ -9,6 +9,8 @@
 
 #include <QVariantMap>
 
+class TreelandEisSession;
+
 class RemoteDesktopSession : public ScreenCastSession
 {
     Q_OBJECT
@@ -34,6 +36,13 @@ public:
     void acquireStreamingInput();
     void refreshDescription() override;
 
+    bool started() const;
+    void setStarted(bool started);
+
+    bool eisConnected() const;
+    TreelandEisSession *eisSession() const;
+    void setEisSession(TreelandEisSession *session);
+
     SessionType type() const override;
 
 Q_SIGNALS:
@@ -44,6 +53,8 @@ Q_SIGNALS:
 private:
     bool m_screenSharingEnabled;
     bool m_clipboardEnabled;
-    PortalCommon::DeviceTypes m_deviceTypes;
+    PortalCommon::DeviceTypes m_deviceTypes = PortalCommon::None;
     bool m_acquired = false;
+    bool m_started = false;
+    TreelandEisSession *m_eisSession = nullptr;
 };
